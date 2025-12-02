@@ -1,0 +1,141 @@
+.waiting-screen {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 2rem;
+  background: linear-gradient(135deg, #fef9c3, #fde68a, #fef08a);
+  transition: background 0.3s ease;
+}
+
+.waiting-screen.dark {
+  background: linear-gradient(135deg, #111827, #1f2937, #0f172a);
+  color: #f3f4f6;
+}
+
+.monkey {
+  font-size: 4rem;
+  margin-bottom: 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  /* no rotation: Lottie animation should not rotate the container */
+}
+
+/* (thinking state kept static - no rotation) */
+
+.waiting-text {
+  font-size: 1.25rem;
+  color: #374151;
+}
+
+.dark .waiting-text {
+  color: #d1d5db;
+}
+
+.highlight {
+  font-weight: 600;
+  color: #ca8a04;
+}
+
+.dark .highlight {
+  color: #facc15;
+}
+
+.subtext {
+  font-size: 0.9rem;
+  margin-top: 0.5rem;
+  color: #6b7280;
+}
+
+.dark .subtext {
+  color: #9ca3af;
+}
+
+/* Long wait message styling */
+.long-wait-message {
+  margin-top: 2rem;
+  background: rgba(255, 255, 255, 0.8);
+  color: #1f2937;
+  border-radius: 1rem;
+  padding: 1rem 1.5rem;
+  max-width: 20rem;
+  text-align: center;
+  animation: fadeIn 0.6s ease;
+}
+
+.dark .long-wait-message {
+  background: rgba(31, 41, 55, 0.8);
+  color: #f3f4f6;
+}
+
+.find-random-btn {
+  margin-top: 1rem;
+  background: #facc15;
+  color: white;
+  font-weight: 600;
+  border: none;
+  border-radius: 1rem;
+  padding: 0.6rem 1rem;
+  cursor: pointer;
+  transition: all 0.2s ease-in-out;
+}
+
+.find-random-btn:hover {
+  background: #eab308;
+  transform: scale(1.05);
+}
+
+.cancel-btn {
+  margin-top: 1rem;
+  background: transparent;
+  color: #374151;
+  border: 1px solid rgba(55, 65, 81, 0.12);
+  padding: 0.5rem 0.9rem;
+  border-radius: 999px;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.cancel-btn:hover {
+  background: rgba(0,0,0,0.04);
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.monkey-lottie {
+  /* larger responsive width while preserving aspect ratio */
+  width: min(85vmin, 95vw, 1000px);
+  height: auto;
+  max-width: 1000px;
+  max-height: 90vh;
+  display: block;
+}
+
+/* Ensure inner svg fills wrapper but keeps intrinsic aspect ratio */
+.monkey-lottie > svg,
+.monkey-lottie svg {
+  width: 100% !important;
+  height: auto !important;
+  display: block;
+}
+
+/* small safeguard: center within the container */
+.monkey {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}

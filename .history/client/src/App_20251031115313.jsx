@@ -1,0 +1,105 @@
+import React, { useEffect, useState } from "react";
+import { io } from "socket.io-client";
+import StartScreen from "./components/StartScreen";
+import WaitingScreen from "./components/WaitingScreen";
+import ChatRoom from "./components/ChatRoom";
+
+const socket = io(import.meta.env.VITE_SERVER_URL);
+
+// Get theme from localStorage or default to light
+const getInitialTheme = () => {
+  const savedTheme = localStorage.getItem("theme");
+  if (savedTheme) return savedTheme;
+  return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+};
+
+export default function App() {
+  const [username, setUsername] = useState("");
+  const [interests, setInterests] = useState("");
+  const [waiting, setWaiting] = useState(false);
+  const [matched, setMatched] = useState(false);
+  const [roomId, setRoomId] = useState(null);
+  const [messages, setMessages] = useState([]);
+  const [msg, setMsg] = useState("");
+  const [theme, setTheme] = useState(getInitialTheme);
+
+  // Update theme in localStorage and document when it changes
+  useEffect(() => {
+    if (theme === 'dark') {
+      document.documentElement.classList.add('dark');
+    } else {
+      document.documentElement.classList.remove('dark');
+    }
+    localStorage.setItem("theme", theme);
+  }, [theme]);
+
+  useEffect(() => {
+    socket.on("matched", ({ roomId }) => {
+      setMatched(true);
+      setWaiting(false);
+      setRoomId(roomId);
+    });
+
+    socket.on("receive_message", (data) => {
+      setMessages((prev) => [...prev, data]);
+    });
+
+    socket.on("partner_disconnected", () => {
+      setMatched(false);
+      setMessages([]);
+      alert("Your partner disconnected 😢");
+    });
+
+    return () => {
+      socket.off("matched");
+      socket.off("receive_message");
+      socket.off("partner_disconnected");
+    };
+  }, []);
+
+  const findPartner = () => {
+    if (!username.trim()) return alert("Please enter a username first!");
+    setWaiting(true);
+    socket.emit("find_partner", { username, interests });
+  };
+
+  const sendMessage = () => {
+    if (msg.trim()) {
+      socket.emit("send_message", { roomId, message: msg, username });
+      setMessages((prev) => [...prev, { sender: username, message: msg }]);
+      setMsg("");
+    }
+  };
+
+  if (!matched && !waiting)
+    return (
+      <StartScreen
+        username={username}
+        interests={interests}
+        setUsername={setUsername}
+        setInterests={setInterests}
+        findPartner={findPartner}
+        theme={theme}
+        setTheme={setTheme}
+      />
+    );
+
+  if (waiting && !matched) return <WaitingScreen interests={interests} theme={theme} />;
+
+  return (
+    <ChatRoom
+      username={username}
+      messages={messages}
+      msg={msg}
+      setMsg={setMsg}
+      sendMessage={sendMessage}
+      theme={theme}
+      setTheme={setTheme}
+      endChat={() => {
+        setMatched(false);
+        setMessages([]);
+        socket.emit("leave_room", roomId);
+      }}
+    />
+  );
+}

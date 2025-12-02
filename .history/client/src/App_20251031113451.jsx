@@ -1,0 +1,78 @@
+import React, { useEffect, useState } from "react";
+import { io } from "socket.io-client";
+import StartScreen from "./components/StartScreen";
+import WaitingScreen from "./components/WaitingScreen";
+import ChatRoom from "./components/ChatRoom";
+
+const socket = io(import.meta.env.VITE_SERVER_URL);
+
+export default function App() {
+  const [username, setUsername] = useState("");
+  const [interests, setInterests] = useState("");
+  const [waiting, setWaiting] = useState(false);
+  const [matched, setMatched] = useState(false);
+  const [roomId, setRoomId] = useState(null);
+  const [messages, setMessages] = useState([]);
+  const [msg, setMsg] = useState("");
+
+  useEffect(() => {
+    socket.on("matched", ({ roomId }) => {
+      setMatched(true);
+      setWaiting(false);
+      setRoomId(roomId);
+    });
+
+    socket.on("receive_message", (data) => {
+      setMessages((prev) => [...prev, data]);
+    });
+
+    socket.on("partner_disconnected", () => {
+      setMatched(false);
+      setMessages([]);
+      alert("Your partner disconnected 😢");
+    });
+
+    return () => {
+      socket.off("matched");
+      socket.off("receive_message");
+      socket.off("partner_disconnected");
+    };
+  }, []);
+
+  const findPartner = () => {
+    if (!username.trim()) return alert("Please enter a username first!");
+    setWaiting(true);
+    socket.emit("find_partner", { username, interests });
+  };
+
+  const sendMessage = () => {
+    if (msg.trim()) {
+      socket.emit("send_message", { roomId, message: msg, username });
+      setMessages((prev) => [...prev, { sender: username, message: msg }]);
+      setMsg("");
+    }
+  };
+
+  if (!matched && !waiting)
+    return (
+      <StartScreen
+        username={username}
+        interests={interests}
+        setUsername={setUsername}
+        setInterests={setInterests}
+        findPartner={findPartner}
+      />
+    );
+
+  if (waiting && !matched) return <WaitingScreen interests={interests} />;
+
+  return (
+    <ChatRoom
+      username={username}
+      messages={messages}
+      msg={msg}
+      setMsg={setMsg}
+      sendMessage={sendMessage}
+    />
+  );
+}

@@ -1,0 +1,87 @@
+/* 🎨 Waiting Screen Theme Base */
+.waiting-screen {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 1.5rem;
+  overflow: hidden;
+  transition: background 0.3s ease, color 0.3s ease;
+}
+
+/* 🌞 Light Mode */
+.waiting-screen.light {
+  background: linear-gradient(to bottom right, #fffbe7, #fff5d7, #ffe8a3);
+  color: #444;
+}
+
+/* 🌙 Dark Mode */
+.waiting-screen.dark {
+  background: linear-gradient(to bottom right, #111, #1b1b1b, #222);
+  color: #ccc;
+}
+
+/* 🐒 Spinning Monkey Animation */
+.monkey {
+  font-size: 4rem;
+  margin-bottom: 1rem;
+  animation: spin 1.3s linear infinite;
+  display: inline-block;
+}
+
+@keyframes spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ✍️ Main Text */
+.waiting-text {
+  font-size: 1.1rem;
+  font-weight: 500;
+  line-height: 1.6;
+  max-width: 90%;
+}
+
+/* 🍌 Highlighted Interest */
+.waiting-screen.light .highlight {
+  color: #d97706; /* rich yellow-orange for light theme */
+}
+
+.waiting-screen.dark .highlight {
+  color: #facc15; /* softer banana-yellow for dark mode */
+}
+
+/* ⏳ Subtext */
+.subtext {
+  font-size: 0.9rem;
+  margin-top: 0.6rem;
+}
+
+.waiting-screen.light .subtext {
+  color: #6b7280;
+}
+
+.waiting-screen.dark .subtext {
+  color: #9ca3af;
+}
+
+/* 🖥️ Responsive Adjustments */
+@media (min-width: 768px) {
+  .monkey {
+    font-size: 5rem;
+  }
+
+  .waiting-text {
+    font-size: 1.25rem;
+  }
+
+  .subtext {
+    font-size: 1rem;
+  }
+}

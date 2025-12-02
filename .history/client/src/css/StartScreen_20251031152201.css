@@ -1,0 +1,152 @@
+/* 🌕 Base layout */
+.start-screen {
+  min-height: 100dvh;
+  width: 100%;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  background: linear-gradient(to bottom, #fff7cc, #fff1a8, #ffe880);
+  transition: background-color 0.5s ease, color 0.5s ease;
+  overflow-x: hidden;
+  overflow-y: auto; /* ✅ allow scrolling on small screens */
+}
+
+/* 🌑 Dark theme */
+.start-screen.dark {
+  background: linear-gradient(to bottom, #0a0a0a, #121212, #0a0a0a);
+  color: #fef3c7;
+}
+
+/* 🧩 Logo section */
+.logo-section {
+  margin-bottom: 32px;
+}
+
+.logo-section h1 {
+  font-size: 2rem;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+
+.logo-section p {
+  font-size: 1rem;
+  opacity: 0.8;
+}
+
+/* 💬 Input fields */
+.input-group {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  width: 100%;
+  max-width: 400px;
+  margin: 0 auto;
+  padding: 0 16px; /* ✅ adds horizontal spacing */
+}
+
+.input-group input {
+  padding: 12px 14px;
+  font-size: 1rem;
+  border-radius: 12px;
+  border: 1.5px solid #e2e2e2;
+  outline: none;
+  transition: border-color 0.3s ease;
+}
+
+.input-group input:focus {
+  border-color: #facc15;
+}
+
+/* 🦧 Buttons */
+.start-button {
+  background-color: #facc15;
+  color: #000;
+  font-weight: 600;
+  padding: 12px 24px;
+  border: none;
+  border-radius: 16px;
+  cursor: pointer;
+  margin-top: 24px;
+  transition: all 0.3s ease;
+  width: 200px;
+}
+
+.start-button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 10px rgba(250, 204, 21, 0.3);
+}
+
+/* 🌓 Theme toggle */
+.theme-toggle {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  color: inherit;
+}
+
+/* 🦍 Footer */
+.footer {
+  margin-top: auto;
+  font-size: 0.85rem;
+  opacity: 0.7;
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+/* 📱 Responsive adjustments */
+@media (max-width: 600px) {
+  .start-screen {
+    justify-content: flex-start;
+    align-items: center;
+    padding: 80px 20px 40px; /* ✅ centers visually with spacing */
+  }
+
+  .logo-section {
+    margin-bottom: 24px;
+  }
+
+  .input-group {
+    width: 100%;
+    max-width: 400px;
+    margin: 0 auto;
+    padding: 0 12px;
+  }
+
+  .start-button {
+    width: 90%;
+    margin: 24px auto 0 auto;
+  }
+
+  .footer {
+    padding-bottom: calc(20px + env(safe-area-inset-bottom));
+  }
+}
+
+/* ✨ Dark mode tweaks */
+.start-screen.dark input {
+  background-color: #1a1a1a;
+  color: #fef3c7;
+  border-color: #2d2d2d;
+}
+
+.start-screen.dark .start-button {
+  background-color: #facc15;
+  color: #000;
+}
+
+html,
+body {
+  height: 100%;
+  overscroll-behavior-y: contain;
+}
+
+@supports (height: 100dvh) {
+  .start-screen {
+    min-height: 100dvh;
+  }
+}
